@@ -115,7 +115,7 @@ src/main/kotlin/one/epicsoft/gradle/tolgee/
 - **`LIC:plugin`, `SEC:plugin`, `DEP:plugin` and `UPG:gradle` run on `main` only** — on pushes and in the pipeline
   schedule `weekly` (Sundays); a tag publishes without them. The first three check the runtime dependencies, the JARs
   the plugin brings into a consumer's build, which `BLD:plugin` exports with `runtimeDependencies`:
-  - `LIC:plugin`: `checkLicense` (`com.github.jk1.dependency-license-report` 3.1.4) against `allowed-licenses.json`,
+  - `LIC:plugin`: `checkLicense` (`com.github.jk1.dependency-license-report` 3.1.5) against `allowed-licenses.json`,
     permissive licenses only. The task is not configuration-cache compatible; Gradle discards the entry.
   - `SEC:plugin`: OWASP dependency-check, fails from CVSS 5. The NVD data come from a central database through the
     protected `ESN_DEPCHECK_*` variables, only the runners tagged `epicsoft` reach it; without the variables the job
