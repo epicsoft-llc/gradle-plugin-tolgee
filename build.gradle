@@ -12,7 +12,7 @@ plugins {
 group = "one.epicsoft"
 
 gradlePlugin {
-  website = "https://gitlab.com/epicsoft-networks/gradle-plugin-tolgee"
+  website = "https://epicsoft.one/gradle/tolgee/"
   vcsUrl = "https://gitlab.com/epicsoft-networks/gradle-plugin-tolgee.git"
   plugins {
     create("tolgee") {

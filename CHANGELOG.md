@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 the versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-11-03
+
+### Changed
+- The Gradle Plugin Portal page links to the documentation on [epicsoft.one](https://epicsoft.one/gradle/tolgee/)
+  instead of the GitLab repository
+
 ## [1.1.2] - 2026-10-30
 
 ### Added

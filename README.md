@@ -15,28 +15,15 @@ ships no runtime library, and it never hooks itself into your build lifecycle un
 
 ## Usage
 
-### 1. Plugin repository
+### 1. Apply and configure
 
-From 1.1.2 on the plugin is on the [Gradle Plugin Portal](https://plugins.gradle.org/plugin/one.epicsoft.tolgee), which
-Gradle asks by default — there is nothing to declare. Every release, the older ones included, is also in a GitLab package
-registry that is readable without credentials:
-
-```groovy
-// settings.gradle — only needed for releases up to 1.1.1
-pluginManagement {
-  repositories {
-    gradlePluginPortal()
-    maven { url = "https://gitlab.com/api/v4/projects/85970987/packages/maven" }
-  }
-}
-```
-
-### 2. Apply and configure
+The plugin is on the [Gradle Plugin Portal](https://plugins.gradle.org/plugin/one.epicsoft.tolgee), which Gradle asks by
+default — there is no repository to declare.
 
 ```groovy
 // build.gradle
 plugins {
-  id "one.epicsoft.tolgee" version "1.1.2"
+  id "one.epicsoft.tolgee" version "1.1.3"
 }
 
 tolgee {
@@ -49,7 +36,7 @@ tolgee {
 }
 ```
 
-### 3. Run
+### 2. Run
 
 ```bash
 ./gradlew pullTranslations     # download <language>.json into outputDir

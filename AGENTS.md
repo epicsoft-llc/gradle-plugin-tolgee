@@ -14,6 +14,7 @@ nothing is missing in the fallback language.
 | Tasks | `pullTranslations`, `verifyTranslations` |
 | Repository | developed on `gitlab.com/epicsoft-networks/gradle-plugin-tolgee` (branch `main` only), mirrored to `github.com/epicsoft-llc/gradle-plugin-tolgee` |
 | Plugin Portal | `plugins.gradle.org/plugin/one.epicsoft.tolgee`, since 1.1.2 |
+| Website | `epicsoft.one/gradle/tolgee/` — the Portal's link since 1.1.3; renders `README.md` of the newest tag |
 
 ## Rules
 
@@ -29,6 +30,8 @@ nothing is missing in the fallback language.
   **Conventional Commits** (`feat:`, `fix:`, `ci:`, `docs:`, `refactor:`, `revert:`).
 - **Only a human suppresses warnings.** No `@Suppress`, no `// noinspection`, no `NOSONAR` — fix the cause or report
   the warning. Test code is the exception.
+- **`README.md` is also the plugin's page on epicsoft.one:** keep `# Title` as its first line (it becomes the page
+  heading) and embed no images (the page shows none).
 - **Keep this file current** — update it after every architectural change, new parameter, CI change or new rule.
 
 ## Commands
@@ -45,9 +48,8 @@ The tests cover the export URL, the JSON handling and the tasks end to end via `
 stub — including a run with `--configuration-cache` and `--warning-mode=fail` and one with both tasks in a single
 invocation.
 
-**Checking for updates** with the sister project, without adding it here: an init script that applies
-`one.epicsoft.gradle.DepsUpdatePlugin` from the built JAR of `gradle-plugin-depcheck` (plus Gson) to the root project,
-then `./gradlew --init-script <file> checkDependencyUpdates --no-configuration-cache`.
+**Checking for updates** with the sister project, without adding it here: `ci/dependency-updates.init.gradle` applies
+the newest release of `gradle-plugin-depcheck` from the Gradle Plugin Portal to the root project (last command above).
 
 The Gradle daemon needs Java 25. Consuming projects may target any Java version.
 
@@ -118,10 +120,9 @@ src/main/kotlin/one/epicsoft/gradle/tolgee/
   - `SEC:plugin`: OWASP dependency-check, fails from CVSS 5. The NVD data come from a central database through the
     protected `ESN_DEPCHECK_*` variables, only the runners tagged `epicsoft` reach it; without the variables the job
     does not run.
-  - `DEP:plugin`: `ci/dependency-updates.init.gradle` applies the newest depcheck plugin from the Gradle Plugin Portal
-    or depcheck's public package registry (which has a release before the Portal has reviewed it), without making it
-    part of the build; `failOnUpdates`, `allow_failure`. The artifact `epicsoft-gradle-plugin-depcheck` exists from
-    depcheck 0.5.1 on.
+  - `DEP:plugin`: `ci/dependency-updates.init.gradle` applies the newest depcheck plugin from the Gradle Plugin Portal,
+    without making it part of the build; `failOnUpdates`, `allow_failure`. The artifact `epicsoft-gradle-plugin-depcheck`
+    exists from depcheck 0.5.1 on.
   - `UPG:gradle`: every task the pipeline uses (`build runtimeDependencies checkLicense publishToMavenLocal`) with
     `--warning-mode=fail` — a deprecated Gradle feature shows up before the next Gradle major removes it; problems
     report as artifact, `allow_failure`.
@@ -147,6 +148,5 @@ publishes nothing.
 section `## [X.Y.Z]` and attaches the JARs. It needs the CI variable `GITHUB_TOKEN` (masked, protected) — the tags are
 protected (`*.*.*`), otherwise the job would not see the token. Without a changelog entry for the tag the job fails.
 
-Registry project id: **85970987**, the repository is public. Since 1.1.2 consumers need no repository (Gradle Plugin
-Portal); releases up to 1.1.1 are only in the registry, via `https://gitlab.com/api/v4/projects/85970987/packages/maven`
-in their `settings.gradle`.
+Registry project id: **85970987**, the repository is public. Consumers need no repository: the plugin is on the Gradle
+Plugin Portal.
