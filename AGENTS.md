@@ -14,7 +14,7 @@ nothing is missing in the fallback language.
 | Tasks | `pullTranslations`, `verifyTranslations` |
 | Repository | developed on `gitlab.com/epicsoft-networks/gradle-plugin-tolgee` (branch `main` only), mirrored to `github.com/epicsoft-llc/gradle-plugin-tolgee` |
 | Plugin Portal | `plugins.gradle.org/plugin/one.epicsoft.tolgee`, since 1.1.2 |
-| Website | `epicsoft.one/gradle/tolgee/` — the Portal's link since 1.1.3; renders `README.md` of the newest tag |
+| Website | `epicsoft.one/products/tolgee/` — the Portal's link (1.1.3 names `/gradle/tolgee/`, which redirects there); renders `README.md` of the newest tag |
 
 ## Rules
 
