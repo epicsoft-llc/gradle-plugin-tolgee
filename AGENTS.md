@@ -91,8 +91,8 @@ src/main/kotlin/one/epicsoft/gradle/tolgee/
   dependency"). `dependsOn` would be wrong: verifying must stay offline and never trigger a download.
 - **Nothing hooks into `assemble`.** A task that goes to the network on every build makes offline builds impossible;
   the consuming project writes that one line itself.
-- **Kotlin 2.4.21 on Gradle 9.8.2**, although the wrapper embeds Kotlin 2.4.10 (both directions checked, they build
-  without warnings). Strict equality applies to precompiled script plugins (`kotlin-dsl`) only — this project, like the
+- **Kotlin 2.4.21 on Gradle 9.9.1**, which embeds Kotlin 2.4.21 as well; the two need not match (Gradle 9.8.2 with its
+  Kotlin 2.4.10 built without warnings, too). Strict equality applies to precompiled script plugins (`kotlin-dsl`) only — this project, like the
   sister project `gradle-plugin-depcheck` since 0.5.1, compiles plain Kotlin sources. Still look when raising the wrapper: a
   genuine incompatibility shows up as "incompatible version of Kotlin" at compile time.
 - **`referenceLanguage` (since 1.1.0) is the master language**: every other language needs a text for each key that

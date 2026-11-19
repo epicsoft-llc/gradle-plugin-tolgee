@@ -137,8 +137,8 @@ before the next Gradle major removes them. It runs on every push and weekly.
 
 Requires a Gradle daemon on Java 25. Consuming projects may target any Java version.
 
-Built with Gradle 9.8.2 and the Kotlin JVM plugin 2.4.21, tested with JUnit 6. The two need not be
-identical — Gradle 9.8.2 embeds Kotlin 2.4.10 — because this project compiles plain Kotlin sources rather than precompiled script
+Built with Gradle 9.9.1 and the Kotlin JVM plugin 2.4.21, tested with JUnit 6. The two need not be
+identical — Gradle 9.9.1 embeds Kotlin 2.4.21 — because this project compiles plain Kotlin sources rather than precompiled script
 plugins, where the embedded version does have to match. Keep an eye on it when raising the wrapper: a
 genuine incompatibility shows up as `incompatible version of Kotlin` at compile time.
 
